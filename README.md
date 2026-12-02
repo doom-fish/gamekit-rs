@@ -62,6 +62,21 @@ See [`COVERAGE.md`](COVERAGE.md) for the audited SDK coverage table, deprecated 
 
 The Swift bridge is built for macOS 12.0 even with the macOS 26 SDK. APIs from newer releases check the running system and return `GameKitError::Unavailable` on older versions.
 
+Build a macOS binary that uses this crate with a deployment target of macOS 12.0 or later. The
+Swift bridge uses Swift concurrency. Rust builds binaries for macOS 11.0 on Apple silicon and for
+macOS 10.12 on `x86_64` by default. With these targets, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswift_Concurrency.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=12.0` in
+the environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "12.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Threading
 
 - Synchronous calls wait for `GameKit`, which delivers its answers on the main thread. On the main thread they return `GameKitError::WrongThread` instead of deadlocking, so call them from another thread or use the `async` feature.
