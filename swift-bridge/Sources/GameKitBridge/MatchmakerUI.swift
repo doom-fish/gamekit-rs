@@ -56,9 +56,12 @@ final class GKUICallbackRegistration<Callback> {
     }
 }
 
-private var gkNextUICallbackToken: UInt64 = 1
+private let gkUICallbackTokenLock = NSLock()
+private nonisolated(unsafe) var gkNextUICallbackToken: UInt64 = 1
 
 private func gkMakeUICallbackToken() -> UInt64 {
+    gkUICallbackTokenLock.lock()
+    defer { gkUICallbackTokenLock.unlock() }
     let token = gkNextUICallbackToken
     gkNextUICallbackToken += 1
     return token

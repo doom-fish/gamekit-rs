@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
 ### Changed
 
 - Require doom-fish-utils 0.5.
+
+### Fixed
+
+- Guard `gkNextUICallbackToken` with `NSLock` in `MatchmakerUI.swift` and replace the shared `ISO8601DateFormatter` global with per-call formatters.
+- Mark the lock-protected `GKAuthHub` `@unchecked Sendable` and annotate `gkNextMatchToken` with `nonisolated(unsafe)`.
 
 ## [0.9.3] - 2026-12-02
 

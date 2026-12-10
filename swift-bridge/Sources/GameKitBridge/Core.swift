@@ -11,12 +11,6 @@ let GK_UNAVAILABLE: Int32 = -6
 let GK_WRONG_THREAD: Int32 = -7
 let GK_UNKNOWN: Int32 = -99
 
-private let gkDateFormatter: ISO8601DateFormatter = {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
-}()
-
 public typealias GKContextCallback = @convention(c) (UnsafeMutableRawPointer?) -> Void
 
 @inline(__always)
@@ -97,7 +91,9 @@ func gkDateString(_ date: Date?) -> String? {
     guard let date else {
         return nil
     }
-    return gkDateFormatter.string(from: date)
+    let formatter = ISO8601DateFormatter()
+    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    return formatter.string(from: date)
 }
 
 func gkEncodeJSON<T: Encodable>(_ value: T) throws -> String {

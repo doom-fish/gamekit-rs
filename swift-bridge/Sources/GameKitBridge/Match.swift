@@ -51,7 +51,7 @@ final class GKMatchCallbackRegistration {
 }
 
 private let gkMatchTokenLock = NSLock()
-private var gkNextMatchToken: UInt64 = 1
+private nonisolated(unsafe) var gkNextMatchToken: UInt64 = 1
 
 private func gkMakeMatchToken() -> UInt64 {
     gkMatchTokenLock.lock()

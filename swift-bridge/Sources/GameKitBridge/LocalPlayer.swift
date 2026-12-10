@@ -25,7 +25,7 @@ struct GKAuthEventPayload: Encodable {
 
 public typealias GKAuthCallbackFn = @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?) -> Void
 
-final class GKAuthHub {
+final class GKAuthHub: @unchecked Sendable {
     static let shared = GKAuthHub()
 
     private let lock = NSLock()

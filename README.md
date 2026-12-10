@@ -29,7 +29,7 @@ Enable the `async` feature to get executor-agnostic `Future` wrappers for the cu
 
 ```toml
 [dependencies]
-gamekit-rs = { version = "0.9", features = ["async"] }
+gamekit-rs = { version = "0.10", features = ["async"] }
 ```
 
 | Wrapper | Futures |
